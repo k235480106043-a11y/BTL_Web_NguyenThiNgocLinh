@@ -63,7 +63,7 @@
     - [1.1.5. Cloudflare Tunnel (cloudflared)](#115-cloudflare-tunnel-cloudflared)
     - [1.1.6. MariaDB và phpMyAdmin](#116-mariadb-và-phpmyadmin)
     - [1.1.7. Sơ đồ kiến trúc hệ thống](#117-sơ-đồ-kiến-trúc-hệ-thống)
-  - [1.2. Các bước thực hiện](#12-các-bước-thực hiện)
+  - [1.2. Các bước thực hiện](#12-các-bước-thực-hiện)
     - [1.2.1. Chuẩn bị môi trường Linux trên WSL2](#121-chuẩn-bị-môi-trường-linux-trên-wsl2)
     - [1.2.2. Cài đặt Docker Engine và Docker Compose](#122-cài-đặt-docker-engine-và-docker-compose)
     - [1.2.3. Triển khai 5 dịch vụ bằng Docker Compose](#123-triển-khai-5-dịch-vụ-bằng-docker-compose)
@@ -450,6 +450,13 @@ curl -s -H "Host: ntngoclinh.id.vn" http://localhost/ | grep -i "<title>"
 curl -s -H "Host: web2.ntngoclinh.id.vn" http://localhost/ | grep -i "<title>"
 ```
 
+Kết quả:
+
+```text
+    <title>Hệ Thống Hạ Tầng & Dịch Vụ Web Hiện Đại</title>
+    <title>Website 2 - Virtual Host Isolation</title>
+```
+
 &emsp;&emsp;Hai lệnh `curl` cùng gửi tới localhost:80 nhưng trả về hai trang có tiêu đề khác nhau, chứng tỏ Nginx chọn website theo trường `Host`.
 
 #### 1.2.5. Kết nối tên miền thật qua Cloudflare Tunnel
@@ -486,8 +493,8 @@ curl -s -H "Host: web2.ntngoclinh.id.vn" http://localhost/ | grep -i "<title>"
 - Cách khắc phục: đưa `web1/` và `web2/` vào bên trong `./html/` để đường dẫn trên máy thật khớp với khai báo volume.
 
 **Lỗi 3: Cloudflare trả về HTTP 503 (No ingress rules were defined)**
-- Nguyên nhân: thông báo này xuất hiện khi tunnel đã kết nối nhưng chưa có quy tắc định tuyến (ingress) nào áp dụng cho tên miền đang được truy cập, tức là Cloudflare chưa biết chuyển yêu cầu tới đâu.
-- Cách khắc phục: kiểm tra lại mục Public Hostname trên bảng điều khiển Cloudflare Zero Trust để đảm bảo đã khai báo đủ hai tên miền trỏ tới dịch vụ http://my_nginx:80 và đồng bộ cấu hình về container `tunnel_cloudflared`.
+- Nguyên nhân: thông báo này xuất hiện khi container `tunnel_cloudflared` đã kết nối thành công nhưng trên bảng điều khiển Cloudflare Zero Trust chưa có quy tắc định tuyến (Public Hostname) nào cho tên miền đang truy cập. Khi chạy với `--token`, `cloudflared` lấy bảng định tuyến từ xa trên Cloudflare (tham số `--url http://my_nginx:80` trong `docker-compose.yml` được giữ lại từ cấu hình ban đầu nhưng không thay thế cho khai báo Public Hostname).
+- Cách khắc phục: vào bảng điều khiển Cloudflare Zero Trust, khai báo đầy đủ hai Public Hostname (`ntngoclinh.id.vn` và `web2.ntngoclinh.id.vn`) cùng trỏ tới dịch vụ `http://my_nginx:80`.
 
 <div style="page-break-after: always;"></div>
 
@@ -638,6 +645,9 @@ async function fetchApiData() {
 
     try {
         const response = await fetch('/api/tacke');
+        if (!response.ok) {
+            throw new Error('HTTP ' + response.status);
+        }
         const data = await response.json();
 
         if (data.ok === 1 && Array.isArray(data.dssv)) {
@@ -669,16 +679,62 @@ async function fetchApiData() {
 ```bash
 # 1. Kiểm thử GET /api/tacke
 curl -i -H "Host: ntngoclinh.id.vn" http://localhost/api/tacke
+```
 
+Kết quả:
+
+```text
+HTTP/1.1 200 OK
+Server: nginx/1.31.6
+Date: Thu, 03 Dec 2026 07:28:41 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 369
+Connection: keep-alive
+ETag: W/"171-K41sz71MVwLyihrY1W+RHccwU0s"
+
+{"ok":1,"msg":"Truy vấn API thành công!","system":"Enterprise Web Infrastructure - K59KMT","author":"Nguyễn Thị Ngọc Linh","timestamp":"2026-12-03T07:28:41.357Z","dssv":[{"name":"Nguyễn Thị Ngọc Linh","money":999},{"name":"TS. Đỗ Duy Cốp","money":123},{"name":"David","money":456},{"name":"Minh Anh","money":650},{"name":"Hoàng Nam","money":820}]}
+```
+
+```bash
 # 2. Kiểm thử đăng nhập POST /api/login (nhận token ck trong JSON)
 curl -i -X POST http://localhost/api/login \
   -H "Host: ntngoclinh.id.vn" -H "Content-Type: application/json" \
   -d '{"uid":"ngoclinh","pwd":"123456"}'
+```
 
+Kết quả:
+
+```text
+HTTP/1.1 200 OK
+Server: nginx/1.31.6
+Date: Thu, 03 Dec 2026 07:30:53 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 140
+Connection: keep-alive
+ETag: W/"8c-jrbm9ZSlN7LikVNO/xzb6vfYT+U"
+
+{"ok":1,"msg":"Đăng nhập thành công!","uid":"ngoclinh","fullname":"Nguyễn Thị Ngọc Linh","ck":"session_ekx3qduf491796283053014"}
+```
+
+```bash
 # 3. Kiểm thử xác thực phiên với token ck vừa nhận
 curl -i -X POST http://localhost/api/check_logined \
   -H "Host: ntngoclinh.id.vn" -H "Content-Type: application/json" \
-  -d '{"ck":"session_..."}'
+  -d '{"ck":"session_ekx3qduf491796283053014"}'
+```
+
+Kết quả:
+
+```text
+HTTP/1.1 200 OK
+Server: nginx/1.31.6
+Date: Thu, 03 Dec 2026 07:30:53 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 49
+Connection: keep-alive
+ETag: W/"31-bKGxw9E3/FakkM2WOz24Q82sDw8"
+
+{"ok":1,"msg":"Phiên đăng nhập hợp lệ!"}
 ```
 
 ### 2.3. Lỗi gặp phải và cách xử lý (Bài tập 2)

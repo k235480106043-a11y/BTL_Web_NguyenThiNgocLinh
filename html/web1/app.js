@@ -36,6 +36,9 @@ async function fetchApiData() {
 
     try {
         const response = await fetch('/api/tacke');
+        if (!response.ok) {
+            throw new Error('HTTP ' + response.status);
+        }
         const data = await response.json();
 
         if (data.ok === 1 && Array.isArray(data.dssv)) {
