@@ -49,12 +49,12 @@
 | **Tên miền Website 1** | [https://ntngoclinh.id.vn](https://ntngoclinh.id.vn) |
 | **Tên miền Website 2** | [https://web2.ntngoclinh.id.vn](https://web2.ntngoclinh.id.vn) |
 
----
+<div style="page-break-after: always;"></div>
 
 ## MỤC LỤC
 
 - [LỜI NÓI ĐẦU](#lời-nói-đầu)
-- [CHƯƠNG 1. BÀI TẬP 1: XÂY DỰNG HẠ TẦNG MÁY CHỦ VÀ TRIỂN KHAI ĐA TÊN MIỀN](#chương-1-bài-tập-1-xây-dựng-hạ-tầng-máy-chủ-và-triển-khai-đa-tên-miền)
+- [CHƯƠNG 1. XÂY DỰNG HẠ TẦNG MÁY CHỦ VÀ TRIỂN KHAI ĐA TÊN MIỀN](#chương-1-xây-dựng-hạ-tầng-máy-chủ-và-triển-khai-đa-tên-miền)
   - [1.1. Cơ sở lý thuyết](#11-cơ-sở-lý-thuyết)
     - [1.1.1. Ảo hóa và WSL2](#111-ảo-hóa-và-wsl2)
     - [1.1.2. Docker và Docker Compose](#112-docker-và-docker-compose)
@@ -68,7 +68,7 @@
     - [1.2.4. Cấu hình Nginx chạy 02 Website với 02 tên miền khác nhau](#124-cấu-hình-nginx-chạy-02-website-với-02-tên-miền-khác-nhau)
     - [1.2.5. Kết nối tên miền thực tế qua Cloudflare Tunnel](#125-kết-nối-tên-miền-thực-tế-qua-cloudflare-tunnel)
   - [1.3. Tổng kết và bài học kinh nghiệm (Bài tập 1)](#13-tổng-kết-và-bài-học-kinh-nghiệm-bài-tập-1)
-- [CHƯƠNG 2. BÀI TẬP 2: XÂY DỰNG VÀ TÍCH HỢP DỊCH VỤ API](#chương-2-bài-tập-2-xây-dựng-và-tích-hợp-dịch-vụ-api)
+- [CHƯƠNG 2. XÂY DỰNG VÀ TÍCH HỢP DỊCH VỤ API](#chương-2-xây-dựng-và-tích-hợp-dịch-vụ-api)
   - [2.1. Cơ sở lý thuyết](#21-cơ-sở-lý-thuyết)
     - [2.1.1. RESTful API và các phương thức HTTP](#211-restful-api-và-các-phương-thức-http)
     - [2.1.2. Định dạng dữ liệu JSON](#212-định-dạng-dữ-liệu-json)
@@ -90,17 +90,17 @@
 
 ## LỜI NÓI ĐẦU
 
-&emsp;&emsp;Một sản phẩm web chỉ thực sự có giá trị khi người dùng ở bất kỳ đâu cũng truy cập được qua một tên miền thật, ổn định và an toàn. Tuy nhiên, với người mới học lập trình web, bước từ một trang HTML chạy trên máy cá nhân đến một hệ thống công khai trên Internet thường là rào cản lớn: phải biết cài đặt máy chủ, cấu hình web server, tách các dịch vụ riêng biệt, xử lý tên miền và đảm bảo kết nối bảo mật HTTPS. Việc dùng IP tĩnh hay mở port trên modem lại vừa tốn kém vừa tiềm ẩn rủi ro an ninh. Các công nghệ như Docker (đóng gói ứng dụng thành container), Nginx (web server và reverse proxy), Node-RED (xây dựng API bằng lập trình trực quan) và Cloudflare Tunnel (đưa dịch vụ nội bộ ra Internet không cần mở port) đang được sử dụng rộng rãi trong thực tế để giải quyết những vấn đề trên. Vì vậy, em chọn đề tài "Triển khai hạ tầng Web đa tên miền và dịch vụ API với Docker" để vừa thực hành đúng yêu cầu của học phần, vừa tiếp cận quy trình triển khai gần với môi trường làm việc thực tế.
+&emsp;&emsp;Một sản phẩm web chỉ thực sự có giá trị khi người dùng ở bất kỳ đâu cũng truy cập được qua tên miền thật, ổn định và an toàn. Tuy nhiên, với người mới học, bước từ trang HTML cục bộ lên hệ thống công khai trên Internet thường gặp nhiều khó khăn về cài đặt máy chủ, tách dịch vụ và bảo mật HTTPS. Các công nghệ như Docker, Nginx, Node-RED và Cloudflare Tunnel đang được dùng rộng rãi để giải quyết các vấn đề này mà không cần IP tĩnh hay mở port modem. Vì vậy, em chọn đề tài "Triển khai hạ tầng Web đa tên miền và dịch vụ API với Docker" để vừa thực hành đúng yêu cầu học phần, vừa tiếp cận quy trình triển khai thực tế.
 
-&emsp;&emsp;Mục tiêu của đề tài là xây dựng môi trường Linux và triển khai hệ thống nhiều dịch vụ bằng Docker Compose; chạy độc lập hai website trên hai tên miền thật thông qua Nginx và Cloudflare Tunnel; đồng thời xây dựng một RESTful API bằng Node-RED, cấu hình Reverse Proxy để giao diện web gọi API bằng JavaScript mà không gặp lỗi CORS hay Mixed Content. Về phạm vi, báo cáo gồm hai bài tập: Bài tập 1 tập trung vào hạ tầng máy chủ và triển khai đa tên miền, Bài tập 2 kế thừa hạ tầng đó để xây dựng, định tuyến và tích hợp dịch vụ API. Hệ thống chạy trên môi trường WSL2 (Ubuntu) của máy cá nhân, dữ liệu mẫu chỉ phục vụ minh họa và chưa hướng tới triển khai thương mại.
+&emsp;&emsp;Mục tiêu của đề tài là dựng môi trường Linux với Docker Compose; chạy độc lập 02 website trên 02 tên miền thật qua Nginx và Cloudflare Tunnel; đồng thời xây dựng RESTful API bằng Node-RED, cấu hình Reverse Proxy để giao diện web gọi API bằng JavaScript mà không gặp lỗi CORS hay Mixed Content. Về phạm vi, báo cáo thực hiện trọn vẹn cả hai nội dung trên máy cá nhân chạy WSL2 (Ubuntu) với dữ liệu mẫu minh họa.
 
-&emsp;&emsp;Ngoài Lời nói đầu, báo cáo gồm ba chương. Chương 1 trình bày cơ sở lý thuyết, các bước xây dựng hạ tầng và triển khai đa tên miền của Bài tập 1. Chương 2 trình bày cơ sở lý thuyết, các bước xây dựng API, định tuyến qua Reverse Proxy và tích hợp Frontend của Bài tập 2; cuối mỗi chương đều có phần tổng kết và bài học kinh nghiệm. Chương 3 tổng kết kết quả đạt được, ưu điểm, hạn chế, hướng phát triển và những kiến thức rút ra.
+&emsp;&emsp;Ngoài Lời nói đầu, báo cáo gồm ba chương: Chương 1 trình bày cơ sở lý thuyết và triển khai hạ tầng đa tên miền; Chương 2 trình bày xây dựng API, định tuyến Reverse Proxy và tích hợp Frontend (cuối mỗi chương đều có mục Tổng kết và bài học kinh nghiệm); Chương 3 tổng kết kết quả, ưu nhược điểm và hướng phát triển.
 
-&emsp;&emsp;Em xin gửi lời cảm ơn chân thành đến **TS. Đỗ Duy Cốp**, giảng viên hướng dẫn học phần Phát triển ứng dụng trên nền web, người đã truyền đạt kiến thức, định hướng cách tiếp cận và đưa ra những yêu cầu cụ thể giúp em hoàn thành bài tập lớn này. Em cũng xin cảm ơn Khoa Điện tử - Bộ môn Công nghệ thông tin, Trường Đại học Kỹ thuật Công nghiệp - Đại học Thái Nguyên đã tạo điều kiện học tập và thực hành, cảm ơn các bạn trong lớp K59KTP.K01 đã trao đổi, góp ý trong quá trình làm bài. Do còn hạn chế về kiến thức và kinh nghiệm, báo cáo chắc chắn không tránh khỏi thiếu sót, em rất mong nhận được sự góp ý của thầy để hoàn thiện hơn. Em xin chân thành cảm ơn!
+&emsp;&emsp;Em xin gửi lời cảm ơn chân thành đến **TS. Đỗ Duy Cốp**, giảng viên hướng dẫn học phần Phát triển ứng dụng trên nền web, đã tận tình giảng dạy và định hướng giúp em hoàn thành bài tập lớn này. Em cũng xin cảm ơn Khoa Điện tử - Bộ môn Công nghệ thông tin, Trường Đại học Kỹ thuật Công nghiệp - ĐHTN và các bạn lớp K59KTP.K01 đã hỗ trợ trong quá trình thực hiện. Em rất mong nhận được sự góp ý của thầy để hoàn thiện hơn!
 
 <div style="page-break-after: always;"></div>
 
-## CHƯƠNG 1. BÀI TẬP 1: XÂY DỰNG HẠ TẦNG MÁY CHỦ VÀ TRIỂN KHAI ĐA TÊN MIỀN
+## CHƯƠNG 1. XÂY DỰNG HẠ TẦNG MÁY CHỦ VÀ TRIỂN KHAI ĐA TÊN MIỀN
 
 ### 1.1. Cơ sở lý thuyết
 
@@ -146,8 +146,6 @@ Thông thường muốn đưa máy chủ ra Internet phải có IP tĩnh và m�
         (tất cả chạy trong mạng Docker app_network)
 ```
 <div align="center"><em>Hình 1.1: Sơ đồ kiến trúc tổng thể hệ thống</em></div>
-
----
 
 ### 1.2. Các bước thực hiện
 
@@ -355,8 +353,6 @@ Kết quả truy cập thực tế qua Internet bằng tên miền thật (có c
 ![Website 2 chạy độc lập trên tên miền web2.ntngoclinh.id.vn](./images/05_web2_domain.png)
 <div align="center"><em>Hình 1.5: Website 2 chạy độc lập trên tên miền web2.ntngoclinh.id.vn</em></div>
 
----
-
 ### 1.3. Tổng kết và bài học kinh nghiệm (Bài tập 1)
 
 Trong quá trình triển khai hạ tầng ở Bài tập 1, bản thân đã gặp và tự xử lý thành công 3 lỗi kỹ thuật thực tế sau:
@@ -374,7 +370,7 @@ Trong quá trình triển khai hạ tầng ở Bài tập 1, bản thân đã g�
 
 <div style="page-break-after: always;"></div>
 
-## CHƯƠNG 2. BÀI TẬP 2: XÂY DỰNG VÀ TÍCH HỢP DỊCH VỤ API
+## CHƯƠNG 2. XÂY DỰNG VÀ TÍCH HỢP DỊCH VỤ API
 
 ### 2.1. Cơ sở lý thuyết
 
@@ -412,8 +408,6 @@ Node-RED là công cụ lập trình trực quan chạy trên Node.js: các node
 
 #### 2.1.5. Fetch API và xử lý bất đồng bộ
 Fetch API là chuẩn của trình duyệt để gửi yêu cầu HTTP từ JavaScript, trả về Promise. Kết hợp `async/await` giúp mã bất đồng bộ viết gọn như mã tuần tự: `await fetch(url)` rồi `await response.json()` để lấy dữ liệu và cập nhật giao diện (DOM).
-
----
 
 ### 2.2. Các bước thực hiện
 
@@ -480,8 +474,6 @@ Kết quả thực tế khi bấm nút **"Lấy Dữ Liệu API (/api/tacke)"** 
 
 ![Kết quả giao diện Web 1 gọi API /api/tacke thành công qua tên miền thật](./images/04_web1_api.png)
 <div align="center"><em>Hình 2.2: Kết quả giao diện Web 1 gọi API /api/tacke thành công qua tên miền thật</em></div>
-
----
 
 ### 2.3. Tổng kết và bài học kinh nghiệm (Bài tập 2)
 
