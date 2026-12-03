@@ -3,7 +3,7 @@
 ### TRƯỜNG ĐẠI HỌC KỸ THUẬT CÔNG NGHIỆP THÁI NGUYÊN
 ### KHOA ĐIỆN TỬ
 #### BỘ MÔN: CÔNG NGHỆ THÔNG TIN
------------------------
+----------- 📖 -----------
 
 <br>
 
@@ -96,7 +96,6 @@
   - [3.1. Kết quả đạt được](#31-kết-quả-đạt-được)
   - [3.2. Ưu điểm và hạn chế](#32-ưu-điểm-và-hạn-chế)
   - [3.3. Hướng phát triển](#33-hướng-phát-triển)
-  - [3.4. Kiến thức và kỹ năng rút ra](#34-kiến-thức-và-kỹ-năng-rút-ra)
 
 <div style="page-break-after: always;"></div>
 
@@ -749,6 +748,8 @@ ETag: W/"31-bKGxw9E3/FakkM2WOz24Q82sDw8"
 
 &emsp;&emsp;Em đã hoàn thành các nội dung chính của đề bài. Môi trường Ubuntu trên WSL2 đã cài đủ Docker Engine và Docker Compose. Một tệp `docker-compose.yml` chạy cùng lúc 5 dịch vụ là `nginx`, `nodered`, `mariadb`, `phpmyadmin` và `cloudflared`. Nginx phục vụ hai website độc lập trên hai tên miền thật ntngoclinh.id.vn và web2.ntngoclinh.id.vn, được đưa ra Internet qua Cloudflare Tunnel với HTTPS tự động. API xây dựng bằng Node-RED đi qua Nginx Reverse Proxy và được trang web gọi bằng `fetch()` mà không phát sinh lỗi CORS hay Mixed Content. Toàn bộ mã nguồn, tệp cấu hình, báo cáo và ảnh minh chứng được đưa lên GitHub ở chế độ công khai.
 
+&emsp;&emsp;Qua bài tập lớn, em hiểu cách đóng gói và điều phối nhiều dịch vụ bằng Docker Compose, và hiểu Virtual Host của Nginx phân biệt các website dựa vào trường `Host` của HTTP. Em cũng hiểu vì sao Reverse Proxy giải quyết được CORS và Mixed Content: nó đưa giao diện và API về cùng một origin. Ngoài ra em biết cách đưa một hệ thống nội bộ ra Internet bằng Cloudflare Tunnel mà không phải mở cổng, cách xây dựng API bằng Node-RED và gọi API từ JavaScript bằng `fetch()`. Về kỹ năng, em tập đọc log container bằng `docker logs` để tìm nguyên nhân lỗi, và kiểm thử từng lớp (Nginx, API, giao diện) bằng `curl` trước khi thử trên trình duyệt.
+
 ### 3.2. Ưu điểm và hạn chế
 
 &emsp;&emsp;Ưu điểm lớn nhất của cách làm này là cả hệ thống khởi chạy chỉ bằng một lệnh `docker compose up -d`, nên dễ sao chép sang máy khác. Nhờ Cloudflare Tunnel, em không cần mở cổng hay thuê IP tĩnh. Hai website và API dùng chung một điểm vào là Nginx, nên cấu hình gọn và dễ kiểm soát.
@@ -758,7 +759,3 @@ ETag: W/"31-bKGxw9E3/FakkM2WOz24Q82sDw8"
 ### 3.3. Hướng phát triển
 
 &emsp;&emsp;Việc đầu tiên em muốn làm tiếp là nối Node-RED với MariaDB để API đọc dữ liệu thật, vì như vậy hai dịch vụ cơ sở dữ liệu mới thực sự được dùng. Về bảo mật, em sẽ chuyển mật khẩu và khóa sang tệp `.env`, bật xác thực cho Node-RED và phpMyAdmin hoặc chỉ cho truy cập nội bộ (ví dụ mở cổng dạng `127.0.0.1:8081:80`), đồng thời cố định phiên bản của các image thay cho `latest`. Với phần đăng nhập, em sẽ băm mật khẩu, cấp phiên qua `Set-Cookie` (`HttpOnly`, `Secure`) và đặt thời hạn hết hạn cho phiên. Cuối cùng, em muốn đưa hệ thống lên một máy chủ đám mây (VPS) để nó chạy liên tục mà không phụ thuộc máy cá nhân.
-
-### 3.4. Kiến thức và kỹ năng rút ra
-
-&emsp;&emsp;Qua bài tập lớn, em hiểu cách đóng gói và điều phối nhiều dịch vụ bằng Docker Compose, và hiểu Virtual Host của Nginx phân biệt các website dựa vào trường `Host` của HTTP. Em cũng hiểu vì sao Reverse Proxy giải quyết được CORS và Mixed Content: nó đưa giao diện và API về cùng một origin. Ngoài ra em biết cách đưa một hệ thống nội bộ ra Internet bằng Cloudflare Tunnel mà không phải mở cổng, cách xây dựng API bằng Node-RED và gọi API từ JavaScript bằng `fetch()`. Về kỹ năng, em tập đọc log container bằng `docker logs` để tìm nguyên nhân lỗi, và kiểm thử từng lớp (Nginx, API, giao diện) bằng `curl` trước khi thử trên trình duyệt.
