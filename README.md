@@ -97,7 +97,7 @@
 &emsp;&emsp;Ngoài Lời nói đầu, báo cáo gồm ba chương: Chương 1 trình bày cơ sở lý thuyết và triển khai hạ tầng đa tên miền; Chương 2 trình bày xây dựng API, định tuyến Reverse Proxy và tích hợp Frontend (cuối mỗi chương đều có mục Tổng kết và bài học kinh nghiệm); Chương 3 tổng kết kết quả, ưu nhược điểm và hướng phát triển.
 
 &emsp;&emsp;Em xin gửi lời cảm ơn chân thành đến **TS. Đỗ Duy Cốp**, giảng viên hướng dẫn học phần Phát triển ứng dụng trên nền web, đã tận tình giảng dạy và định hướng giúp em hoàn thành bài tập lớn này. Em cũng xin cảm ơn Khoa Điện tử - Bộ môn Công nghệ thông tin, Trường Đại học Kỹ thuật Công nghiệp - ĐHTN và các bạn lớp K59KTP.K01 đã hỗ trợ trong quá trình thực hiện. Em rất mong nhận được sự góp ý của thầy để hoàn thiện hơn!
-
+ 
 <div style="page-break-after: always;"></div>
 
 ## CHƯƠNG 1. XÂY DỰNG HẠ TẦNG MÁY CHỦ VÀ TRIỂN KHAI ĐA TÊN MIỀN
