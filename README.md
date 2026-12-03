@@ -778,18 +778,3 @@ ETag: W/"31-bKGxw9E3/FakkM2WOz24Q82sDw8"
 ### 3.4. Kiến thức và kỹ năng rút ra
 
 &emsp;&emsp;Qua bài tập lớn, em nắm được cách đóng gói và điều phối nhiều dịch vụ bằng Docker Compose; cơ chế Virtual Host của Nginx dựa trên trường `Host` của HTTP; cách Reverse Proxy giải quyết CORS và Mixed Content bằng việc đưa giao diện và API về cùng một origin; cách đưa hệ thống nội bộ ra Internet bằng Cloudflare Tunnel mà không mở cổng; cách xây dựng API bằng Node-RED và gọi API bằng `fetch()`. Về kỹ năng, bài rèn việc đọc log container (`docker logs`) để tìm nguyên nhân lỗi và kiểm thử từng lớp (Nginx, API, giao diện) bằng `curl` trước khi kiểm thử trên trình duyệt.
-
-<div style="page-break-after: always;"></div>
-
-## TÀI LIỆU THAM KHẢO
-
-1. Docker Inc., "Docker Compose overview", https://docs.docker.com/compose/, truy cập tháng 12/2026.
-2. Docker Inc., "Install Docker Engine on Ubuntu", https://docs.docker.com/engine/install/ubuntu/, truy cập tháng 12/2026.
-3. Microsoft, "Windows Subsystem for Linux Documentation", https://learn.microsoft.com/windows/wsl/, truy cập tháng 12/2026.
-4. Nginx, "How nginx processes a request", https://nginx.org/en/docs/http/request_processing.html, truy cập tháng 12/2026.
-5. Nginx, "Module ngx_http_proxy_module", https://nginx.org/en/docs/http/ngx_http_proxy_module.html, truy cập tháng 12/2026.
-6. Cloudflare, "Cloudflare Tunnel", https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/, truy cập tháng 12/2026.
-7. Node-RED, "Documentation", https://nodered.org/docs/, truy cập tháng 12/2026.
-8. MDN Web Docs, "Cross-Origin Resource Sharing (CORS)", https://developer.mozilla.org/docs/Web/HTTP/CORS, truy cập tháng 12/2026.
-9. MDN Web Docs, "Mixed content", https://developer.mozilla.org/docs/Web/Security/Mixed_content, truy cập tháng 12/2026.
-10. MDN Web Docs, "Using the Fetch API", https://developer.mozilla.org/docs/Web/API/Fetch_API/Using_Fetch, truy cập tháng 12/2026.
