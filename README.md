@@ -392,6 +392,8 @@ docker compose up -d
 docker compose ps
 ```
 
+&emsp;&emsp;Khi chạy `docker compose ps`, cột trạng thái của cả 5 container (`my_nginx`, `backend_nodered`, `database_mariadb`, `admin_phpmyadmin`, `tunnel_cloudflared`) đều hiển thị đang hoạt động (`Up`). Trong đó, Nginx mở cổng `80`, Node-RED mở cổng `1880`, phpMyAdmin ánh xạ cổng `8081:80`, còn MariaDB giữ cổng `3306` chỉ phục vụ nội bộ trong mạng `app_network` để hạn chế truy cập trực tiếp từ bên ngoài.
+
 ![Trạng thái 5 container sau khi chạy docker compose up -d](./images/01_wsl_docker_ps.png)
 <div align="center"><em>Hình 1.2: Trạng thái 5 container sau khi chạy <code>docker compose up -d</code></em></div>
 
