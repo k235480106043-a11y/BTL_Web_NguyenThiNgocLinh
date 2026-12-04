@@ -1,36 +1,52 @@
-<div align="center">
+<div align="center" style="padding-top: 20px;">
 
-### TRƯỜNG ĐẠI HỌC KỸ THUẬT CÔNG NGHIỆP THÁI NGUYÊN
-### KHOA ĐIỆN TỬ
-#### BỘ MÔN: CÔNG NGHỆ THÔNG TIN
------------ 📖 -----------
-
-<br>
-
-<img src="./images/logo_tnut.png" width="145" alt="Logo Trường Đại học Kỹ thuật Công nghiệp Thái Nguyên">
-
-<br><br>
-
-# BÀI TẬP LỚN
-## PHÁT TRIỂN ỨNG DỤNG TRÊN NỀN WEB
+<h2 style="font-size: 21px; margin: 4px 0; border: none;">TRƯỜNG ĐẠI HỌC KỸ THUẬT CÔNG NGHIỆP THÁI NGUYÊN</h2>
+<h3 style="font-size: 19px; margin: 4px 0; border: none;">KHOA ĐIỆN TỬ</h3>
+<h4 style="font-size: 17px; margin: 4px 0; border: none;">BỘ MÔN: CÔNG NGHỆ THÔNG TIN</h4>
+<p style="font-size: 16px; margin: 8px 0;">----------- 📖 -----------</p>
 
 <br>
 
-### ĐỀ TÀI:
-### TRIỂN KHAI HẠ TẦNG WEB ĐA TÊN MIỀN VÀ DỊCH VỤ API VỚI DOCKER
+<img src="./images/logo_tnut.png" width="175" alt="Logo Trường Đại học Kỹ thuật Công nghiệp Thái Nguyên">
 
 <br><br>
 
-| | | |
-| :--- | :---: | :--- |
-| **GIÁO VIÊN HƯỚNG DẪN** | **:** | **TS. ĐỖ DUY CỐP** |
-| **SINH VIÊN THỰC HIỆN** | **:** | **NGUYỄN THỊ NGỌC LINH** |
-| **MSSV** | **:** | **K235480106043** |
-| **LỚP** | **:** | **K59KTP.K01** |
+<h1 style="font-size: 40px; margin: 12px 0 6px 0; border: none;">BÀI TẬP LỚN</h1>
+<h2 style="font-size: 25px; margin: 0 0 12px 0; border: none;">PHÁT TRIỂN ỨNG DỤNG TRÊN NỀN WEB</h2>
+
+<br>
+
+<h3 style="font-size: 21px; margin: 6px 0; border: none;">ĐỀ TÀI:</h3>
+<h2 style="font-size: 23px; margin: 4px 0; border: none; line-height: 1.45;">TRIỂN KHAI HẠ TẦNG WEB ĐA TÊN MIỀN<br>VÀ DỊCH VỤ API VỚI DOCKER</h2>
 
 <br><br>
 
-**Thái Nguyên, năm 2026**
+<table style="font-size: 18px; margin: 0 auto; border-collapse: collapse; border: none;">
+  <tr>
+    <td align="left" style="border: none; padding: 6px 12px;"><strong>GIÁO VIÊN HƯỚNG DẪN</strong></td>
+    <td align="center" style="border: none; padding: 6px 8px;"><strong>:</strong></td>
+    <td align="left" style="border: none; padding: 6px 12px;"><strong>ThS. ĐỖ DUY CỐP</strong></td>
+  </tr>
+  <tr>
+    <td align="left" style="border: none; padding: 6px 12px;"><strong>SINH VIÊN THỰC HIỆN</strong></td>
+    <td align="center" style="border: none; padding: 6px 8px;"><strong>:</strong></td>
+    <td align="left" style="border: none; padding: 6px 12px;"><strong>NGUYỄN THỊ NGỌC LINH</strong></td>
+  </tr>
+  <tr>
+    <td align="left" style="border: none; padding: 6px 12px;"><strong>MSSV</strong></td>
+    <td align="center" style="border: none; padding: 6px 8px;"><strong>:</strong></td>
+    <td align="left" style="border: none; padding: 6px 12px;"><strong>K235480106043</strong></td>
+  </tr>
+  <tr>
+    <td align="left" style="border: none; padding: 6px 12px;"><strong>LỚP</strong></td>
+    <td align="center" style="border: none; padding: 6px 8px;"><strong>:</strong></td>
+    <td align="left" style="border: none; padding: 6px 12px;"><strong>K59KTP.K01</strong></td>
+  </tr>
+</table>
+
+<br><br>
+
+<p style="font-size: 19px; margin-top: 24px;"><strong>Thái Nguyên, năm 2026</strong></p>
 
 </div>
 
@@ -48,7 +64,7 @@
 | **Mã sinh viên** | K235480106043 |
 | **Lớp** | K59KTP.K01 |
 | **Học phần** | Phát triển ứng dụng trên nền web |
-| **Giảng viên hướng dẫn** | TS. Đỗ Duy Cốp |
+| **Giảng viên hướng dẫn** | ThS. Đỗ Duy Cốp |
 | **Kho lưu trữ GitHub** | [https://github.com/k235480106043-a11y/BTL_Web_NguyenThiNgocLinh](https://github.com/k235480106043-a11y/BTL_Web_NguyenThiNgocLinh) |
 | **Tên miền Website 1** | [https://ntngoclinh.id.vn](https://ntngoclinh.id.vn) |
 | **Tên miền Website 2** | [https://web2.ntngoclinh.id.vn](https://web2.ntngoclinh.id.vn) |
@@ -141,7 +157,7 @@
 
 &emsp;&emsp;Báo cáo có ba chương. Chương 1 trình bày lý thuyết và các bước dựng hạ tầng đa tên miền. Chương 2 trình bày cách xây dựng API, cấu hình Reverse Proxy và gọi API từ giao diện web. Chương 3 tổng kết kết quả, nêu ưu điểm, hạn chế và hướng phát triển. Cuối mỗi chương 1 và 2 có một mục ghi lại các lỗi em gặp và cách xử lý.
 
-&emsp;&emsp;Em xin cảm ơn TS. Đỗ Duy Cốp đã giảng dạy và hướng dẫn học phần Phát triển ứng dụng trên nền web. Em cũng cảm ơn Bộ môn Công nghệ thông tin, Khoa Điện tử, Trường Đại học Kỹ thuật Công nghiệp - ĐHTN và các bạn lớp K59KTP.K01 đã giúp đỡ em trong quá trình làm bài. Em mong nhận được góp ý của thầy để bài hoàn thiện hơn.
+&emsp;&emsp;Em xin cảm ơn ThS. Đỗ Duy Cốp đã giảng dạy và hướng dẫn học phần Phát triển ứng dụng trên nền web. Em cũng cảm ơn Bộ môn Công nghệ thông tin, Khoa Điện tử, Trường Đại học Kỹ thuật Công nghiệp - ĐHTN và các bạn lớp K59KTP.K01 đã giúp đỡ em trong quá trình làm bài. Em mong nhận được góp ý của thầy để bài hoàn thiện hơn.
 
 <div style="page-break-after: always;"></div>
 
@@ -580,7 +596,7 @@ msg.payload = {
   "timestamp": new Date().toISOString(),
   "dssv": [
     {"name": "Nguyễn Thị Ngọc Linh", "money": 999},
-    {"name": "TS. Đỗ Duy Cốp", "money": 123},
+    {"name": "ThS. Đỗ Duy Cốp", "money": 123},
     {"name": "David", "money": 456},
     {"name": "Minh Anh", "money": 650},
     {"name": "Hoàng Nam", "money": 820}
@@ -677,11 +693,11 @@ HTTP/1.1 200 OK
 Server: nginx/1.31.6
 Date: Thu, 03 Dec 2026 07:28:41 GMT
 Content-Type: application/json; charset=utf-8
-Content-Length: 369
+Content-Length: 370
 Connection: keep-alive
 ETag: W/"171-K41sz71MVwLyihrY1W+RHccwU0s"
 
-{"ok":1,"msg":"Truy vấn API thành công!","system":"Enterprise Web Infrastructure - K59KMT","author":"Nguyễn Thị Ngọc Linh","timestamp":"2026-12-03T07:28:41.357Z","dssv":[{"name":"Nguyễn Thị Ngọc Linh","money":999},{"name":"TS. Đỗ Duy Cốp","money":123},{"name":"David","money":456},{"name":"Minh Anh","money":650},{"name":"Hoàng Nam","money":820}]}
+{"ok":1,"msg":"Truy vấn API thành công!","system":"Enterprise Web Infrastructure - K59KMT","author":"Nguyễn Thị Ngọc Linh","timestamp":"2026-12-03T07:28:41.357Z","dssv":[{"name":"Nguyễn Thị Ngọc Linh","money":999},{"name":"ThS. Đỗ Duy Cốp","money":123},{"name":"David","money":456},{"name":"Minh Anh","money":650},{"name":"Hoàng Nam","money":820}]}
 ```
 
 &emsp;&emsp;Phản hồi có mã 200, kiểu `application/json` và phần thân đúng như đoạn mã trong node `function`, cho thấy yêu cầu đã đi từ Nginx sang Node-RED thành công. Tiếp theo em đăng nhập bằng tài khoản mẫu:

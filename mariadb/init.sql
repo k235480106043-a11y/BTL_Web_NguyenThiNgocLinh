@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS SinhVien (
 -- Dữ liệu mẫu bảng SinhVien
 INSERT INTO SinhVien (name, money) VALUES
 ('NgocLinh', 999),
-('TS. Đỗ Duy Cốp', 123),
+('ThS. Đỗ Duy Cốp', 123),
 ('David', 456),
 ('Minh Anh', 650),
 ('Hoàng Nam', 820);
@@ -29,7 +29,7 @@ CREATE TABLE IF NOT EXISTS Users (
 INSERT INTO Users (uid, pwd, fullname) VALUES
 ('ngoclinh', '123456', 'Nguyễn Thị Ngọc Linh'),
 ('admin', '123456', 'Quản trị viên Hệ thống'),
-('duycop', '123456', 'TS. Đỗ Duy Cốp');
+('duycop', '123456', 'ThS. Đỗ Duy Cốp');
 
 -- 3. Bảng Cookies (Lưu session token đăng nhập)
 CREATE TABLE IF NOT EXISTS Cookies (
